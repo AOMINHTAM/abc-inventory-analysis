@@ -1,6 +1,17 @@
 # 👥 Customer Profitability Segmentation via Pareto ABC Analysis
 
-An end-to-end customer analytics project utilizing an e-commerce transactions dataset (**51,290 records across 17,415 customers**) to perform **Pareto ABC Segmentation** based on cumulative net profit contribution. The analysis identifies core VIP accounts, audits a 500-gift corporate loyalty budget constraint, builds demographic personas, and delivers data-driven retention strategies.
+> 🌐 **Portfolio Case Study:** [View full Case Study & Profit Metric Definition →](https://aominhtam-portfolio.vercel.app/projects/abc-inventory.html)
+
+A customer analytics case study analyzing **51,290 transaction line-items across 25,728 unique orders and 17,415 customers** (Jan 2020 – Dec 2023, simulated USD) to perform **Pareto ABC Segmentation**. The analysis identifies VIP accounts, audits a 500-gift appreciation budget constraint, builds demographic personas, and proposes a testable tiered retention pilot.
+
+---
+
+## 📦 Dataset & Profit Metric Definition
+
+* **Project Type:** Personal Project / Simulated Business Case
+* **Dataset Source:** Simulated E-Commerce CSVs (`EcomSales`, `Customer`, `Product`, `Region`)
+* **Scale & Range:** `51,290` line-items &bull; `25,728` unique orders &bull; `17,415` customer accounts (Jan 2020 – Dec 2023, simulated USD)
+* **Profit Metric Formula (Verified in Code):** Rankings aggregate the pre-computed line-item `Profit` column supplied in `EcomSales.csv` (distinct from gross `Sales`). Because the simulated schema lacks marketing/CAC, fulfillment shipping, and corporate SG&amp;A tables, this reflects transaction-level gross dataset profit rather than full bottom-line customer net profit.
 
 ---
 
@@ -36,7 +47,7 @@ An end-to-end customer analytics project utilizing an e-commerce transactions da
 | **Group C** | $> 95\%$ | 11,319 | 65.00% | 5.0% | Long-tail / Low-Margin |
 | **Total** | — | **17,415** | **100.0%** | **100.0%** | Entire Platform Base |
 
-> **Hyper-Concentrated Pareto Effect:** Only **12.94% of customers generate 80% of total profit**, proving higher value concentration than the theoretical 80/20 benchmark.
+> **Pareto Concentration Finding:** **12.94% of customers generate 80% of cumulative dataset profit**, stronger concentration than the canonical 80/20 benchmark.
 
 ---
 
@@ -63,9 +74,9 @@ Group A represents **12.94%** of the platform's customer base. This deviates fro
 
 ---
 
-## 💡 5. Technical Review & Code Refactoring
+## 💡 5. Methodology & Code Refactoring
 
-During code audits and peer review iterations, several implementation details were refactored to align with production data standards:
+During code audits, implementation details were standardized for portability and reproducibility:
 
 * **File Portability & Cross-Platform Execution:** Replaced machine-specific absolute drive paths with decoupled relative paths (`os.path.join("data", ...)`) for seamless reproduction across operating systems.
 * **Dynamic Temporal Calculation:** Refactored fixed-year arithmetic (`2026 - dt.year`) into dynamic timestamp retrieval (`pd.Timestamp.now().year`), ensuring calculations remain accurate across runtime years.
@@ -75,7 +86,9 @@ During code audits and peer review iterations, several implementation details we
 
 ---
 
-## 🚀 6. Strategic Recommendations
+## 🚀 6. Proposed Loyalty Experiments & Validation
+
+> **Validation Caveat:** Historical spend alone does not guarantee future gift responsiveness. Evaluate physical gifting (Top 1–500) vs. digital VIP perks (Ranks 501–2,254) against a randomized holdout control group tracking **90-Day VIP Repeat Rate** and **Incremental Profit vs. Reward Cost**.
 
 1. **Priority Concierge Service:** Route inquiries from Group A accounts directly to senior account representatives instead of automated self-service queues.
 2. **Early Product Access:** Grant 12–24 hour advance access to limited-edition drops and major commercial sales events (e.g., Black Friday, Mid-Year Mega Sale).
