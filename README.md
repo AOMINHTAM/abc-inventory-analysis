@@ -2,6 +2,9 @@
 
 > 🌐 **Portfolio Case Study:** [View full Case Study & Profit Metric Definition →](https://aominhtam-portfolio.vercel.app/projects/abc-inventory.html)
 
+> ℹ️ *Note on naming:* The repository slug (`abc-inventory-analysis`) is preserved to keep existing backlinks intact; the analysis covers **Customer Profitability ABC Segmentation**.
+
+
 A customer analytics case study analyzing **51,290 transaction line-items across 25,728 unique orders and 17,415 customers** (Jan 2020 – Dec 2023, simulated USD) to perform **Pareto ABC Segmentation**. The analysis identifies VIP accounts, audits a 500-gift appreciation budget constraint, builds demographic personas, and proposes a testable tiered retention pilot.
 
 ---
@@ -37,6 +40,9 @@ A customer analytics case study analyzing **51,290 transaction line-items across
 ---
 
 ## 📈 3. Key Findings & Pareto Classification
+
+![Pareto ABC Customer Profitability tier distribution showing 2,254 Group A VIPs driving 80% of profit](images/abc_profitability.png)
+
 
 ### Customer Tiering Summary
 
